@@ -46,4 +46,4 @@ Pour garantir, la permanence de cette commande et ne pas devoir la retaper à ch
 `net.ipv4.ip_forward = 1`  
 Celle-ci active le suivi des paquets en IPv4, qu'on utilise ici. Il suffit, pour terminer, d'appliquer les changements (`sysctl -p`).
   
-Afin de vérifier que la NAT est bien configurée, nous devons maintenant installer les VM1 et VM2 puis vérifier les connexions entre elles (`ping 127.16.1.123` et `ping 127.16.1.123`) et la connexion avec Internet (`ping 1.1.1.1`). Si  ces vérifications se concrétisent, le laboratoire est terminé.
+Afin de vérifier que la NAT est bien configurée, nous devons maintenant installer les VM1 et VM2 puis vérifier les connexions entre elles (`ping 127.16.1.123` et `ping 127.16.2.123`) et la connexion avec Internet (`ping 1.1.1.1`). Si  ces vérifications se concrétisent, le laboratoire est terminé.
