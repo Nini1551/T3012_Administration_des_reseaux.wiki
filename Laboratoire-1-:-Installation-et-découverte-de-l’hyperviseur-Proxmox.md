@@ -1,4 +1,4 @@
-Laboratoire réalisé par HUYBRECHTS Louis, NOPPE Hugo et VERBIEST Mateo
+Laboratoire réalisé par HUYBRECHTS Louis (Nini1551), NOPPE Hugo (NoppeHugo) et VERBIEST Mateo (Correba)
   
 # Présentation du laboratoire
 Dans le cadre de ce cours de laboratoire, vous allez découvrir, entre autres, le produit « Proxmox Virtual Environment ». Il s'agit d'un hyperviseur, également appelé solution de virtualisation "bare metal". Un hyperviseur de type 1, ou "bare metal", est un logiciel qui s'exécute directement sur le matériel physique d'un serveur, sans système d'exploitation intermédiaire, pour gérer et créer des machines virtuelles.  
