@@ -13,7 +13,7 @@ Nous accédons ensuite à la console d'une VM (4231) en l'allumant (clic droit >
 L'installation faite, il nous suffit d'y définir un mot de passe et de le confirmer. nous pouvons ensuite nous connecter, via machine distante, à notre VM.
 
 # Mise en place de l'hyperviseur interne et préparation à l'accueil des VMs
-Tout d'abord, il nous faut nous connecter à la machine distante de l'EPHEC liée à l'hyperviseur 2 : la machine **193.190.65.82** sur le port **33892**. Pour ce faire, sur l'OS Windows 11, il est nécessaire de recherche dans le menu des logiciels "Connexion Bureau à distance" et d'y entrer la machine viser ainsi que le numéro de port **193.190.65.82:33892**. Pour se connecter à la machine distante, il faut passer par le nom d'utilisateur préalable (**stu23**), le mot de passe par défaut et le royaume (realm) Linux PAM standard authentication. Nous ne savons pas pourquoi il faut passer par le mot de passe par défaut et pas le nouveau mot de passe.  
+Tout d'abord, il nous faut nous connecter à la machine distante de l'EPHEC liée à l'hyperviseur 2 : la machine **193.190.65.82** sur le port **33892**. Pour ce faire, sur l'OS Windows 11, il est nécessaire de recherche dans le menu des logiciels "Connexion Bureau à distance" et d'y entrer la machine viser ainsi que le numéro de port **193.190.65.82:33892**. Pour se connecter à la machine distante, il faut passer par le nom d'utilisateur préalable (**stu23**), le mot de passe par défaut et le royaume (realm) Linux PAM standard authentication.  
   
 *La connexion à distance ne fonctionne actuellement pas. Cette partie devra être mise à jour à postériori*  
 *En effet, en ce dimanche 20 octobre 2024, soit la connexion ne peut se faire à cause du réseau soit la machine distante n'est pas en ligne.*  
