@@ -34,7 +34,31 @@ Une fois l'installation GUI de Debian 12 lancée, nous avons choisi de sélectio
 Il est ensuite nécessaire, pour chaque VM, de choisir un mot de passe administrateur et de créer un utilisateur et un mot de passe. APprès avoir choisi un mot de passe utilisateur, nous avons choisi comme nom complet des utilisateurs des VM le nom de la dite VM (par exemple, VM0 pour la VM0). Comme identifiant, puisque les majuscules ne sont pas admises, nous avons choisi le nom complet en minuscule (par exemple, vm0 pour la VM0). Nous avons ensuite désigné un mot de passe propre à chaque utilisateur. (INSERER CE QUI RESTE, JE SAIS PLUS PAR COEUR L'ORDRE). Nous pouvons maintenant nous connecter aux VMS via l'utilisateur propre créer pour chacun d'eux.  
   
 La VM0 étant installée, il est maintenant nécessaire de définir ses interfaces et d'y créer une NAT pour garantir la connexion avec les autres VMS. Après avoir vérifié l'adresse IP prédéfinie (`ip a`) et la connexion avec Internet (`ping 1.1.1.1`), nous nous dirigeons vers le fichier d'interface (etc/network/interfaces) afin d'y ajouter les interfaces liées aux réseaux vmbr1 et vmbr2 et de le compléter comme suit :  
-`COPIER COLLER LE FICHIER etc/network/interfaces DE VM0`  
+`# This file describes the network interfaces available on your system`  
+`# and how to activate them. For more information, see interfaces (5) .`  
+`source /etc/network/interfaces.d/*`  
+  
+`# The loopback network interface`  
+`auto lo`  
+`iface lo inet loopback`  
+  
+`# The primary network interface`  
+`allow-hotplug ens18`  
+`iface ens18 inet static`  
+`  address 172.16.0.123/24`  
+`  gateway 172.16.0.1`  
+`  # dns-* options are implemented by the resolvconf package, if installed`  
+`  dns-nameservers 1.1.1.1`  
+`  dns-search formation.lab`  
+  
+`allow-hotplug ens19`    
+`iface ens19 inet static`  
+`  address 172.16.1.1/24`  
+  
+`allow-hotplug ens20`  
+`iface ens20 inet static`  
+`  address 172.16.2.1/24`    
+  
 Après avoir vérifié les passerelles fraichement définies (`ping 127.16.1.1` et `ping 127.16.2.1`), il faut maintenant définir la NAT. Pour exécuter une NAT manuellement en Debian 12, il est nécessaire d'installer **iptables** qui fera office de pare-feu stateless (`apt-get install iptables`). Nous appliquons ensuite la liste d'accès via la ligne suivante :  
 `iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE`  
 * `-t nat` : Le type de requête requis détermine une NAT
