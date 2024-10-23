@@ -1,5 +1,3 @@
-# Creation d'une VM
-
 1. Create VM -> General -> Donnez un ID et un nom a la machine
 
 ![image](https://github.com/user-attachments/assets/b35002f8-bbcc-4401-9821-354480c80538)
