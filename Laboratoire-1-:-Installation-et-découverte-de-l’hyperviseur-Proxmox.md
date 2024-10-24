@@ -5,6 +5,8 @@ Dans le cadre de ce cours de laboratoire, vous allez découvrir, entre autres, l
   
 Pour faire ceci, nous devrons tout d'abord installer une VM Proxmox afin de réaliser le laboratoire. Ensuite, nous devrons paramétrer, via une machine distante, un hyperviseur afin d'accueillir 3 VMs. Enfin, nous paramétrons celles-ci : une VM connectée à un réseau 1 (VM1) ; une VM connectée à un réseau 2 (VM2) ; une VM qui fait routeur entre les deux réseaux 1 et 2 et qui est elle-même connectée à Internet. Le but final du laboratoire demeure que les VM 1 et 2 puissent communiquer entre elles et avec Internet.
 
+<img src="https://github.com/user-attachments/assets/c0554eef-a371-4ce9-9aaf-ee3de2adc547" width="700"/>
+
 # Installation de Proxmox
 Il faut tout d'abord se connecter sur le bureau des hyperviseurs Proxmox via le lien suivant : https://hyp-02.lssystem.be (Nous avons choisi l'hyperviseur 02 car nous sommes le groupe 23. Une telle technique permet de ne pas embouteiller un seul hyperviseur). Notre nom d'utilisateur est **stu23** et le mot de passe par défaut est **Test1234** et le royaume (realm) 'Proxmox VE authentication server'. Une fois connecté, il est possible, et vivement conseillé, de changer le mot de passe, ce qui a été fait immédiatement.  
   
