@@ -1,6 +1,8 @@
-1. Supprimez le contenu de "/etc/apt/sources.list.d/*" -> `rm -r /etc/apt/sources.list.d/*`
+Cette manipulation est nécessaire afin de garantir le bon fonctionnement du serveur Proxmox durant l'élaboration des laboratoires.    
 
-2. Remplacez le contenu du fichier /etc/apt/sources.list -> `nano /etc/apt/sources.list` ->
+1. Supprimez le contenu de "/etc/apt/sources.list.d/*" (`rm -r /etc/apt/sources.list.d/*`)
+
+2. Remplacez le contenu du fichier /etc/apt/sources.list (`nano /etc/apt/sources.list`) : 
 
 ```
 deb http://ftp.debian.org/debian bookworm main contrib
@@ -12,4 +14,4 @@ deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 
--> Ctrl + o -> Ctrl + x
+3. Sauvegarder et quitter le mode d'édition (Ctrl+O > Ctrl+X)
