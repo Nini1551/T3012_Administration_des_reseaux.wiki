@@ -1,3 +1,18 @@
+# Installation et Configuration de Machines Virtuelles sous Proxmox
+
+Ce guide vous accompagne dans l'installation et la configuration de machines virtuelles (VM) dans le cadre de votre cours d'administration réseau. L’objectif est de simuler des environnements d'exploitation en isolant plusieurs systèmes pour pouvoir tester, configurer et gérer différentes applications réseau de manière sécurisée et efficace.
+
+## Utilisation de Proxmox
+
+Nous utilisons *Proxmox* en tant qu’hyperviseur pour créer, gérer et déployer nos machines virtuelles. Ce laboratoire permet de mettre en pratique des tâches fondamentales d’administration système telles que :
+
+- *L’installation du système d’exploitation* sur une VM,
+- *La configuration du réseau* avec des adresses IP adaptées,
+- *Le partitionnement des disques*,
+- *L’installation d’APT et de GRUB* pour gérer les mises à jour et le démarrage du système.
+
+Les paramètres réseau et système sont ajustés pour refléter les environnements typiques des infrastructures de réseaux locaux.
+
 1. Create VM -> General -> Donnez un ID et un nom a la machine
 
 ![image](https://github.com/user-attachments/assets/b35002f8-bbcc-4401-9821-354480c80538)
