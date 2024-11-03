@@ -18,7 +18,7 @@ Nous sélectionnons comme fuseau horaire de se calibrer sur notre localisation :
    
 ![image](https://github.com/user-attachments/assets/0c0897f5-afbd-4313-ad22-85ecfdba9179)  
   
-Comme IP, nous lui fournissons l'adresse privée de classe B 172.16.0.23/24. Pour plus de facilité à la distribution des adresses IP, il est intéressant de donner au 8 derniers bits de l'adresse IP la valeur du numéro du groupe. La passerelle globale des groupes est ainsi le 172.16.0.1 (Nous ignorons comment s'est organisé le groupe 1). Notre résolveur DNS est le résolveur public 1.1.1.1 géré par CloudFlare qui offre une solution rapide et privée pour la navigation sur Internet sans revendre les données des utilisateurs à des annonceurs. Le FQDN choisit est le hyp-stu-232.ephec.lab. Le numéro 232 a été choisit car il concatène le numéro de groupe 23 et l'hyperviseur 2 utilisé.  
+Comme IP, nous lui fournissons l'adresse privée de classe B 172.16.0.23/24. Pour plus de facilité à la distribution des adresses IP, il est intéressant de donner au 8 derniers bits de l'adresse IP la valeur du numéro du groupe. La passerelle globale des groupes est ainsi le 172.16.0.1 (Nous ignorons comment s'est organisé le groupe 1). Notre résolveur DNS est le résolveur public 1.1.1.1 géré par CloudFlare qui offre une solution rapide et privée pour la navigation sur Internet sans revendre les données des utilisateurs à des annonceurs. Le FQDN choisit est le hyp-stu-223.ephec.lab. Le numéro 232 a été choisit car il concatène le numéro de groupe 23 et l'hyperviseur 2 utilisé.  
   
 ![image](https://github.com/user-attachments/assets/b7e5f122-b403-4c4f-8c98-7ae96c0b7864)  
   
