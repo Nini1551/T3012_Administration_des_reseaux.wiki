@@ -26,18 +26,6 @@ Proxmox, à l'installation, propose de lier une interface à un pont qu'il conne
   
 L'installation faite, il nous suffit d'y définir un mot de passe et de le confirmer. Il nous faut, aussi définir un mot de passe propre à la machine distante (root@pam > Password). Nous pouvons ensuite nous connecter, via machine distante, à notre VM. 
 
-Afin de garantir le bon fonctionnement du serveur Proxmox durant l'élaboration des laboratoires, il est nécessaire de configurer la machine en console. Nous supprimons d'abord le contenu de "/etc/apt/sources.list.d/*" (`rm -r /etc/apt/sources.list.d/*`) pour le remplacer par le contenu du ci-dessous :   /etc/apt/sources.list (`nano /etc/apt/sources.list`) :  
-```
-deb http://ftp.debian.org/debian bookworm main contrib
-deb http://ftp.debian.org/debian bookworm-updates main contrib
-# Proxmox VE pve-no-subscription repository provided by proxmox.com,
-# NOT recommended for production use
-deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
-# security updates
-deb http://security.debian.org/debian-security bookworm-security main contrib
-```  
-Nous sauvegardons ensuite et quittons le mode d'édition (Ctrl+O > Ctrl+X).  
-
 # Mise en place de l'hyperviseur interne et préparation à l'accueil des VMs
 Tout d'abord, il nous faut nous connecter à la machine distante de l'EPHEC liée à l'hyperviseur 2 : la machine **193.190.65.82** sur le port **33892**. Pour ce faire, sur l'OS Windows 11, il est nécessaire de recherche dans le menu des logiciels "Connexion Bureau à distance" et d'y entrer la machine viser ainsi que le numéro de port **193.190.65.82:33892**. Pour se connecter à la machine distante, il faut passer par le nom d'utilisateur préalable (**stu23**), le mot de passe préalablement défini et le royaume (realm) 'Linux PAM standard authentication'.  
   
