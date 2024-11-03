@@ -35,4 +35,23 @@ Nous sauvegardons ensuite et quittons le mode d'édition (Ctrl+O > Ctrl+X).
   
 # Mise en place des différents réseaux
 
-Sur chacun des hyperviseurs, nous allons créer 3 nouveaux ponts (System > Network > Create > Linux Bridge). Chacun de ces ponts auront leur utilit propre au sein de la communication entre les deux hyperviseurs.
+Sur chacun des hyperviseurs sur la machine distante (pour se connecter à la machine distante, nous vous invitons à reconsulter [le procédé établi au laboratoire 1](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox#mise-en-place-de-lhyperviseur-interne-et-pr%C3%A9paration-%C3%A0-laccueil-des-vms)), nous allons créer 3 nouveaux ponts (System > Network > Create > Linux Bridge). Chacun de ces ponts auront leur utilité propre au sein de la communication entre les deux hyperviseurs. Lorsque nous allons devoir établir une adresse IP sur un bridge nous déciderons de rajouter pour le second noeud, par facilité, 200 à la valeur du dernier octet de l'adresse IP du premier noeud. Ainsi, l'adresse IP du premier noeud 10.250.0.23 du premier noeud deviendra 10.250.0.223 pour le second. Chaque interface réseau ayant un nom différent entre l'hyperviseur et les VMS, nous avons mis en place un tableau récapitulatif : 
+
+| Nom du réseau | Adresse MAC       | Pont Hyperviseur | Pont VM |
+| :------------ |:------------------| :----------------| :-------|
+| mgmt (vmbr0)  | BC:24:11:75:62:16 | net0             | enp6s18 |
+| mig           | BC:24:11:9D:8F:58 | net1             | enp6s19 |
+| san           | BC:24:11:39:2E:51 | net2             | enp6s21 |
+| lan           | BC:24:11:17:71:D7 | net3             | enp6s20 |
+  
+Comme dit plus tôt, le réseau de management du Proxmox existe déjà et a déjà été configuré. Au niveau des VMs, il s'appelle vmbr0 et sert, entre autres, à établir une connexion à Internet.  
+  
+Le réseau de migration, appelé 'mig', est le pont qui va nous permettre de générer le cluster entre les deux noeuds et d'ainsi créer la migration du premier noeud vers le second. Il faut établir son interface correspondante à celle de la machine haute (enp6s19) et une adresse IP. L'adresse établi est le 10.250.23.23 pour le premier noeud et 10.250.23.223 pour le second. La règle ici établie est d'utiliser pour les 2 derniers octets de l'adresse le numéro de notre groupe (23).  
+  
+![382010992-6dd95c20-2e29-4779-9a83-7947047141d9](https://github.com/user-attachments/assets/6e7a500d-a066-4421-9de6-3ad580a6ca95)
+![382014945-7b1620c8-4592-41b6-85c0-4e2a4d0172ca](https://github.com/user-attachments/assets/b2992c97-88f3-44ea-90a7-72c50133e561)  
+  
+Le réseau de stockage SAN, appelé 'san', est, comme son nom l'indique, le pont qui va lier les deux noeuds à l'espace de stockage. Afin de correctement le lier à l'interface correspondante de la machine haute (enp6s20), il est nécessaire d'augmenter le MTU, par défaut à 1500 octets à 9000 octets (Advanced > MTU). L'adresse établi est le 10.250.2.23 pour le premier noeud et 10.250.2.223 pour le second. La règle ici établie est d'utiliser pour les 2 derniers octets de l'adresse, respectivement le numéro d'hyperviseur utilisé (2) et le numéro de notre groupe (23).  
+  
+![382008485-e7cc15af-c17e-4324-80ae-14523a97a382](https://github.com/user-attachments/assets/b964388f-baaf-4a77-9263-2c85c3be2b54)
+![382014096-44506b83-f0c5-40e2-b6d6-7464a86ef6aa](https://github.com/user-attachments/assets/90672b88-0138-4460-aa1e-0f135b2fed49)
