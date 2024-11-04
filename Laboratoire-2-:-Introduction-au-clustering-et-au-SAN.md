@@ -74,8 +74,6 @@ Pour la création du cluster, il est nécessaire, sur la machine distante, de se
   
 Comme identifiant du cluster nous lui donnons le numéro de notre groupe (cluster-23). Il faut ensuite appliquer à ce cluster le pont de migration 'mig'.  
   
-INSERER IMAGE DE CREATION DU CLUSTER  
-  
 Une fois le cluster créé, Il faut maintenant stocker la clé du cluster (Join Information > Join Information).  
   
 ![382019055-3c1c9673-3af8-4c8f-a265-f5dc139a4899](https://github.com/user-attachments/assets/e22e7e53-64ca-42c1-b831-28293862eaa0)  
