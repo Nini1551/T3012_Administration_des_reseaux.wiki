@@ -8,3 +8,9 @@ Vous retrouverez ici la documentation des laboratoires du Groupe 23 pour le cour
 ## Liste des laboratoires
 * [Laboratoire 1 : Installation et découverte de l’hyperviseur Proxmox](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox)
 * [Laboratoire 2 : Introduction au clustering et au SAN](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-2-:-Introduction-au-clustering-et-au-SAN)
+
+# Feedbacks globaux
+* Nommer les personnes ayant participé à la rédaction du laboratoire
+* Ne pas copier-coller ce qui est dans le PDF
+* Il est possible de cloner les machines clientes
+* Ne pas écrire les mots de passe en clair sur le wiki
