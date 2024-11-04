@@ -83,7 +83,9 @@ Une fois le cluster créé, Il faut maintenant stocker la clé du cluster (Join 
   
 Nous nous connectons ensuite au second noeud (127.16.0.223) pour que celui-ci rejoigne le cluster en y déposant la clé (Datacenter > Cluster > Join Cluster).  
  
-![382019325-0752af53-c24a-48c6-a86b-1ecb7bb6aa93](https://github.com/user-attachments/assets/38fe398d-7ed8-482a-b222-f3194421c0f0)    
+![382019325-0752af53-c24a-48c6-a86b-1ecb7bb6aa93](https://github.com/user-attachments/assets/38fe398d-7ed8-482a-b222-f3194421c0f0)   
+![image](https://github.com/user-attachments/assets/2e4b013d-91b6-45f1-a0b5-06720faca6e3)
+ 
   
 Il faut ensuite y configurer le cluster pour y associer le pont de migration 'mig' (10.250.23.23/24) (Datacenter > Options > Migration settings > Network).  
   
