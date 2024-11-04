@@ -6,7 +6,7 @@ Dans le cadre de ce cours de laboratoire, nous allons être introduit, entre aut
   
 Le laboratoire sera considéré comme réussi quand deux VMs sur des hyperviseurs différents pourront communiquer entre elles.  
   
-<img src="https://github.com/user-attachments/assets/4b7d1c28-6844-4904-acb8-f0b3e691a0e5" width="100%"/>
+<img src="https://github.com/user-attachments/assets/f65d235d-dced-4e5b-b91d-7d49082bcaa3" width="100%"/>
   
 # Préambule 
 
