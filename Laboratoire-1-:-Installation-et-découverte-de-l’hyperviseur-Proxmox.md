@@ -68,7 +68,7 @@ Nous avons choisi de sélectionner le clavier belge (Français > Belgique > Belg
 Nous sélectionnons ensuite la configuration manuelle du réseau.  
 ![image](https://github.com/user-attachments/assets/5b1aca13-215f-450f-a1c4-119ddb4b605a)  
   
-Il nous est ensuite demandé de sélectionner une adresse IP et une passerelle par défaut. Nous avons décidé d'une norme particulière : la VM0 aurait comme adresse le 127.16.0.123/24 et la passerelle 127.16.0.1 ; La VM1 l'adresse 172.16.1.123/24 et la passerelle 172.16.1.1 ; la VM2 l'adresse 172.16.2.123/24 et la passerelle 172.16.2.1. A noter que les passerelles des VM1 et VM2 seront les adresses de la VM0 sur, respectivement, les réseaux vmbr1 et vmbr2.  
+Il nous est ensuite demandé de sélectionner une adresse IP et une passerelle par défaut. Nous avons décidé d'une norme particulière : la VM0 aurait comme adresse le 172.16.0.123/24 et la passerelle 172.16.0.1 ; La VM1 l'adresse 10.23.1.123/24 et la passerelle 10.23.1.1 ; la VM2 l'adresse 10.23.2.123/24 et la passerelle 10.23.2.1. A noter que les passerelles des VM1 et VM2 seront les adresses de la VM0 sur, respectivement, les réseaux vmbr1 et vmbr2. Le réseaux 10.23.0.0/16 nous ai donné pour pouvoir travailler dessus. Le '23' représente évidemment ici notre numéro de groupe.  
      
 ![379346982-247dadaa-480d-4a9a-86f2-709e2401d994](https://github.com/user-attachments/assets/a64248a4-b583-4fb9-bf2f-b9b5f9cd6771)  
 ![379347656-5a479fe9-25e8-45e5-886e-ddccb9572989](https://github.com/user-attachments/assets/25e26749-95b2-4baa-8085-c5ab2e0816ba)   
