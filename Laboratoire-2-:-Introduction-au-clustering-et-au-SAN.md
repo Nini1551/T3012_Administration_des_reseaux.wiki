@@ -13,7 +13,7 @@ Le laboratoire sera considéré comme réussi quand deux VMs sur des hyperviseur
 Afin de bien démarrer le laboratoire, il faut préalablement configurer les hyperviseurs Proxmox, l'ancien et le futur nouveau. Nous observons toutefois quelque changements sur le premier hyperviseur.  
 * L'interface attaché au bridge LAN (net0) est maintenant attaché au bridge MGMT. Ce bridge permet, en plus de l'accès au jump et donc à Internet, d'avoir une interface physique dédié au management de l'hyperviseur Proxmox, ce qui augmente la sécurité mais aussi la facilité d'utilisation.  
 * Pour ne pas perdre accès au bridge LAN, une nouvelle interface attachée à celui-ci est apparu (net3).
-* Une interface a maintenant un MTU configuré à 9000 (net2). Celle-ci sera dédiée à la configuration du SAN. Un réseau SAN nécessite un MTU, pour Maximum Transmission Unit ce qui représente la valeur maximale en octet pouvant passer au même moment sur le réseau, de 9000 octets car c'est la taille maximale des trames géante, ou Jumbo frames. Ces trames géantes sont des trames Ethernet plus grandes en taille que leur collègues. Ainsi elles demandent moins d'interruptions, puisqu'un seul calcul de routage par routeur passé pour une plus grande quantité de données, et une quantité de données superflues inférieures. Sans un MTU si haut, le partage de fichier d'un noeud à un autre serait bien plus lent et moins efficace. Il en est d'autant plus pour une migration de VM, ce que nous allons faire ici.  
+* Une interface a maintenant un MTU configuré à 9000 (net2). Celle-ci sera dédiée à la configuration du SAN. Un réseau SAN nécessite un MTU, pour Maximum Transmission Unit ce qui représente la valeur maximale en octet pouvant passer au même moment sur le réseau, de 9000 octets car c'est la taille maximale des trames géante, ou [Jumbo frames](https://fr.wikipedia.org/wiki/Trame_g%C3%A9ante). Ces trames géantes sont des trames Ethernet plus grandes en taille que leur collègues. Ainsi elles demandent moins d'interruptions, puisqu'un seul calcul de routage par routeur passé pour une plus grande quantité de données, et une quantité de données superflues inférieures. Sans un MTU si haut, le partage de fichier d'un noeud à un autre serait bien plus lent et moins efficace. Il en est d'autant plus pour une migration de VM, ce que nous allons faire ici.  
   
 Une fois que ceci est vérifié, nous allons mettre en place le nouveau noeud Proxmox, le hyp-stu-232 (4232). Pour ce faire nous allons répéter [le procédé expliqué lors du laboratoire précédent](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox#installation-de-proxmox). Le seul changement ici est que nous rajoutons au dernier octet de l'adresse IP du noeud 200 de valeur à celle du premier noeud. L'adresse IP de ce second noeud sera donc 172.16.0.223.  
   
@@ -94,11 +94,11 @@ Une fois le cluster mis en place, chaque hyperviseur a maintenant accès, via so
   
 # Configuration du SAN
   
-Il est maintenant nécessaire de créer un espace de stockage SAN. Pour ce faire, nous allons passer par un espace iSCSI (Internet Small Computer System Interface) qui nous servira de base pour initialiser notre SAN (Datacenter > Storage > Add > iSCSI)  
+Il est maintenant nécessaire de créer un espace de stockage SAN. Pour ce faire, nous allons passer par un [espace iSCSI (Internet Small Computer System Interface)](https://www.lemagit.fr/definition/iSCSI#:~:text=L'appellation%20iSCSI%20(Internet%20Small,sur%20un%20r%C3%A9seau%20TCP%2FIP.) qui nous servira de base pour initialiser notre SAN (Datacenter > Storage > Add > iSCSI)  
   
 ![382032624-7f6a5c0a-290d-443f-a566-adf71c5a4044](https://github.com/user-attachments/assets/9af7fedb-35bb-45fc-8776-f45083435714)  
   
-Il faut maintenant configurer l'espace iSCI. Son portail est la passerelle par défaut 10.250.2.1, le 2 représentant le numéro de l'hyperviseur que nous utilisons. L'espace doit permettre tous les types de noeuds (Nodes > All) et la cible doit correspondre à celle du numéro de groupe (23).  
+Il faut maintenant configurer l'espace iSCSI. Son portail est la passerelle par défaut 10.250.2.1, le 2 représentant le numéro de l'hyperviseur que nous utilisons. L'espace doit permettre tous les types de noeuds (Nodes > All) et la cible doit correspondre à celle du numéro de groupe (23).  
   
 ![382035340-9b9f7d0c-1f64-4d26-b155-e4fd3f47554f](https://github.com/user-attachments/assets/72922ef6-689f-4faf-9ed0-e12db309bc0e)  
   
@@ -106,7 +106,7 @@ L'espace iSCI configuré, il faut maintenant mettre en place le SAN tel quel sou
   
 ![382035892-9098c71c-7d01-48f3-9e0e-82a25aec3af4](https://github.com/user-attachments/assets/90fdb442-40fe-4e35-8049-66ba9df6608d)    
   
-Il faut maintenant configurer l'espace LVM. L'espace de stockage de base est l'espace iSCI précédemment configuré. Le volume de base est le volume correspondant à celui du numéro de notre groupe (23). De plus, l'espace doit pouvoir être partagé (Shared) et ouvert à tous les noeuds (Nodes > All).  
+Il faut maintenant configurer l'espace LVM. L'espace de stockage de base est l'espace iSCSI précédemment configuré. Le volume de base est le volume correspondant à celui du numéro de notre groupe (23). De plus, l'espace doit pouvoir être partagé (Shared) et ouvert à tous les noeuds (Nodes > All).  
   
 ![382037470-a36b0e80-ad00-4301-9551-88fb705e5d64](https://github.com/user-attachments/assets/d05b69ac-d547-4cb2-9137-9ac1c31ffb6c)  
   
@@ -126,4 +126,8 @@ Il suffit enfin de sélectionner comme espace l'espace SAN LVM préalablement co
 
 AJOUTER UNE IMAGE DE LA MIGRATION DE VM1  
   
-Une fois VM1 migrée, il ne reste plus qu'à valider le laboratoire en faisant communiquer VM1 avec VM0 (`ping 127.16.1.123`) et Internet (`ping 1.1.1.1`). Si cette vérification se concrétise, le laboratoire est terminé.
+Une fois VM1 migrée, il ne reste plus qu'à valider le laboratoire en faisant communiquer VM1 avec VM0 (`ping 127.16.1.123`) et Internet (`ping 1.1.1.1`). Si cette vérification se concrétise, le laboratoire est terminé.  
+  
+# Bibliographie
+* https://fr.wikipedia.org/wiki/Trame_g%C3%A9ante
+* https://www.lemagit.fr/definition/iSCSI#:~:text=L'appellation%20iSCSI%20(Internet%20Small,sur%20un%20r%C3%A9seau%20TCP%2FIP.
