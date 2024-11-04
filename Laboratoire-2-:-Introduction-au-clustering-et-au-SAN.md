@@ -115,13 +115,13 @@ Le cluster mis en place et l'espace SAN configuré, il ne reste plus qu'à valid
   
 # Migration d'une VM
 
-Nous avons décidé que les 2 VMs qui vont communiquer sont les VM1 et VM0 du [laboratoire précédent](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox). Pour rappel, dans le labo précédent nous avions configuré une VM connecté au réseau de management vmbr0, et donc à Internet. Nous l'avions liée ensuite, via deux ponts créés pour l'occasion (vmbr1 et vmbr2), à 2 VMS (VM1 et VM2) qui avaient de par ce fait la capacité de communiquer entre eux et avec Internet. Nous allons donc ici réutiliser la communication entre VM1 et VM0 en remplaçant, tout d'abord, sur chacune d'elles le pont vmbr1 par notre pont local clusterisé 'lan' (AJOUTER CHEMIN POUR FAIRE CA SUR LES VM1).  
+Nous avons décidé que les 2 VMs qui vont communiquer sont les VM1 et VM0 du [laboratoire précédent](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox). Pour rappel, dans le labo précédent nous avions configuré une VM connecté au réseau de management vmbr0, et donc à Internet. Nous l'avions liée ensuite, via deux ponts créés pour l'occasion (vmbr1 et vmbr2), à 2 VMS (VM1 et VM2) qui avaient de par ce fait la capacité de communiquer entre eux et avec Internet. Nous allons donc ici réutiliser la communication entre VM1 et VM0 en remplaçant, tout d'abord, sur chacune d'elles le pont vmbr1 par notre pont local clusterisé 'lan' (VM1 (100) > Hardware > Network device (net0) > Bridge > 'lan').  
   
 ![Screenshot 2024-11-04 090629](https://github.com/user-attachments/assets/d422a915-ad6f-41f8-9cae-386353711a32)  
 ![image](https://github.com/user-attachments/assets/f1c40b8b-a59b-4e4d-8996-ed6725677589)
 
   
-Nous pouvons maintenant migrer VM1 vers notre second hyperviseur (4232). Une VM ne pouvant migrer si elle est directement lié à une image local, il faut retirer le lien que VM1 a avec l'image local de boot du système d'exploitation (INSERER CHEMIN). Celui-ci n'est de toute façon plus nécessaire puisque [le système d'exploitation a déjà été configuré sur VM1](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox#installation-dun-os-debian-12).  
+Nous pouvons maintenant migrer VM1 vers notre second hyperviseur (4232). Une VM ne pouvant migrer si elle est directement lié à une image local, il faut retirer le lien que VM1 a avec l'image local de boot du système d'exploitation. Celui-ci n'est de toute façon plus nécessaire puisque [le système d'exploitation a déjà été configuré sur VM1](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox#installation-dun-os-debian-12).  
   
 ![image](https://github.com/user-attachments/assets/fa50e723-07b3-43b4-8055-1ef7fd04cbff)   
   
