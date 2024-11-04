@@ -52,13 +52,13 @@ Comme dit plus tôt, le réseau de management du Proxmox existe déjà et a déj
   
 Le réseau de migration, appelé 'mig', est le pont qui va nous permettre de générer le cluster entre les deux noeuds et d'ainsi créer la migration du premier noeud vers le second. Il faut établir son interface correspondante à celle de la machine haute (enp6s19) et une adresse IP. L'adresse établi est le 10.250.23.23 pour le premier noeud et 10.250.23.223 pour le second avec un masque de 24 bits. La règle ici établie est d'utiliser pour les 2 derniers octets de l'adresse le numéro de notre groupe (23).  
   
-![382010992-6dd95c20-2e29-4779-9a83-7947047141d9](https://github.com/user-attachments/assets/6e7a500d-a066-4421-9de6-3ad580a6ca95)
-![382014945-7b1620c8-4592-41b6-85c0-4e2a4d0172ca](https://github.com/user-attachments/assets/b2992c97-88f3-44ea-90a7-72c50133e561)
+<img src="https://github.com/user-attachments/assets/6e7a500d-a066-4421-9de6-3ad580a6ca95" width="49.5%" height="300px"/>
+<img src="https://github.com/user-attachments/assets/b2992c97-88f3-44ea-90a7-72c50133e561" width="49.5%" height="300px"/>
   
 Le réseau de stockage SAN, appelé 'san', est, comme son nom l'indique, le pont qui va lier les deux noeuds à l'espace de stockage. Afin de correctement le lier à l'interface correspondante de la machine haute (enp6s20), il est nécessaire d'augmenter le MTU, par défaut à 1500 octets à 9000 octets (Advanced > MTU). L'adresse établi est le 10.250.2.23 pour le premier noeud et 10.250.2.223 pour le second avec un masque de 24 bits. La règle ici établie est d'utiliser pour les 2 derniers octets de l'adresse, respectivement le numéro d'hyperviseur utilisé (2) et le numéro de notre groupe (23).  
   
-![382008485-e7cc15af-c17e-4324-80ae-14523a97a382](https://github.com/user-attachments/assets/b964388f-baaf-4a77-9263-2c85c3be2b54)
-![382014096-44506b83-f0c5-40e2-b6d6-7464a86ef6aa](https://github.com/user-attachments/assets/90672b88-0138-4460-aa1e-0f135b2fed49)
+<img src="https://github.com/user-attachments/assets/b964388f-baaf-4a77-9263-2c85c3be2b54" width="49.5%" height="300px"/>
+<img src="https://github.com/user-attachments/assets/90672b88-0138-4460-aa1e-0f135b2fed49" width="49.5%" height="300px"/>
   
 Le réseau local, appelé 'lan', sera utilisé par les deux VMs pour communiquer entre elles malgré qu'elles soient dans deux hyperviseurs différents. Pour cette raison, il n'est pas nécessaire d'appliquer une adresse IP mais il faut autoriser l'utilisation de VLAN (VLAN aware). Il suffit ensuite de lier le pont à l'interface correspondante de la machine haute (enp6s21).  
   
@@ -89,8 +89,7 @@ Nous nous connectons ensuite au second noeud (127.16.0.223) pour que celui-ci re
   
 Il faut ensuite y configurer le cluster pour y associer le pont de migration 'mig' (10.250.23.23/24) (Datacenter > Options > Migration settings > Network).  
   
-![382023067-4329baf4-6494-43a4-8aca-d1c9f25610f0](https://github.com/user-attachments/assets/3bd2dacf-c165-4d0d-972f-34a3ca4031a3)  
-CHANGER LA PHOTO POUR UNE PHOTO DU GROUPE 23  
+![image](https://github.com/user-attachments/assets/f790fd34-2a2b-4f64-a8c2-f8a9833642e7)  
   
 Une fois le cluster mis en place, chaque hyperviseur a maintenant accès, via son interface, à l'autre hyperviseur.  
   
@@ -118,15 +117,17 @@ Le cluster mis en place et l'espace SAN configuré, il ne reste plus qu'à valid
 
 Nous avons décidé que les 2 VMs qui vont communiquer sont les VM1 et VM0 du [laboratoire précédent](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox). Pour rappel, dans le labo précédent nous avions configuré une VM connecté au réseau de management vmbr0, et donc à Internet. Nous l'avions liée ensuite, via deux ponts créés pour l'occasion (vmbr1 et vmbr2), à 2 VMS (VM1 et VM2) qui avaient de par ce fait la capacité de communiquer entre eux et avec Internet. Nous allons donc ici réutiliser la communication entre VM1 et VM0 en remplaçant, tout d'abord, sur chacune d'elles le pont vmbr1 par notre pont local clusterisé 'lan' (AJOUTER CHEMIN POUR FAIRE CA SUR LES VM1).  
   
-AJOUTER UNE IMAGE DE LA CONFIGURATION DU PONT DE VM1  
+![Screenshot 2024-11-04 090629](https://github.com/user-attachments/assets/d422a915-ad6f-41f8-9cae-386353711a32)  
+![image](https://github.com/user-attachments/assets/f1c40b8b-a59b-4e4d-8996-ed6725677589)
+
   
 Nous pouvons maintenant migrer VM1 vers notre second hyperviseur (4232). Une VM ne pouvant migrer si elle est directement lié à une image local, il faut retirer le lien que VM1 a avec l'image local de boot du système d'exploitation (INSERER CHEMIN). Celui-ci n'est de toute façon plus nécessaire puisque [le système d'exploitation a déjà été configuré sur VM1](https://github.com/Nini1551/T3012_Administration_des_reseaux/wiki/Laboratoire-1-:-Installation-et-d%C3%A9couverte-de-l%E2%80%99hyperviseur-Proxmox#installation-dun-os-debian-12).  
   
-AJOUTER UNE IMAGE DE L'IMAGE ISO LOCAL DE DEBIAN 12   
+![image](https://github.com/user-attachments/assets/fa50e723-07b3-43b4-8055-1ef7fd04cbff)   
   
 Il suffit enfin de sélectionner comme espace l'espace SAN LVM préalablement configuré (clic droit sur VM1 > Migrer).  
 
-AJOUTER UNE IMAGE DE LA MIGRATION DE VM1  
+![image](https://github.com/user-attachments/assets/1dae5d39-d506-4a0c-96e8-f5b2d08e129b)  
   
 Une fois VM1 migrée, il ne reste plus qu'à valider le laboratoire en faisant communiquer VM1 avec VM0 (`ping 127.16.1.123`) et Internet (`ping 1.1.1.1`). Si cette vérification se concrétise, le laboratoire est terminé.  
   
