@@ -26,4 +26,4 @@ Adresse public du labo : 192.190.85.62 (vraiment pas sur sur ...)
   
 ## Appliquer un VLAN à un pont
 
-Sur la machine distante, il suffit d'éditer le pont pour y appliquer un tag VLAN (VMX > Hardware > le pont que nous voulons éditer > VLAN tag)
+Sur la machine distante, il suffit d'éditer le pont pour y appliquer un tag VLAN (VMX > Hardware > le pont que nous voulons éditer > VLAN tag). Pour éviter que plusieurs groupes différents utilisent les mêmes les VLAN, chaque groupe a des VLANs propres. Nous avons à notre disposition les VLAN 23X, qui vont donc de 230 à 239.
