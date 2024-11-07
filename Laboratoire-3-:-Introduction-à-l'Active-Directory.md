@@ -3,7 +3,10 @@
 ans le cadre de ce cours de laboratoire, nous allons être introduit, entre autres, à l'utilisation et la mise en place d'un Active Directory. Un Active Directory, propriétaire de Microsoft, est un ensemble de service qui gère et stocke l'ensemble des utilisateurs d'un système.  
   
 # Installation de Windows sur un Proxmox
-
+  
+Pour passer à une ligne : 'tab'  
+Pour Ctrl+Alt+Del :  Fleche de gauche > Extra Keys > Ctrl+Alt+Del  
+Pour Carte Réseau : C:virtio....  
   
 # Mise en place d'un Active Directory
   
