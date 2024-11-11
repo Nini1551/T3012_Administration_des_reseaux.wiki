@@ -46,7 +46,7 @@ Droit au VLAN 23X (230 à 239)
 Subnet : 10.23.0.0/16  
   
 Port Groupe : 1123  
-Adresse public du labo : 192.190.85.62 (vraiment pas sur sur ...)
+Adresse public du labo : 193.190.65.82 (vraiment pas sur sur ...)
   
 ## Appliquer un VLAN à un pont
 
