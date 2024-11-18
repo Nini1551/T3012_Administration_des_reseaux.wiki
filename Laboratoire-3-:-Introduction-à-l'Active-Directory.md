@@ -10,6 +10,10 @@ Le laboratoire sera considéré comme réussi lorsque nous pourrons nous connect
   
 Nous garderons, dans ce laboratoire, les différents réseaux mis en place. Nous pouvons tout de même effacer les VMs mises préalablement en place. Nous gardons toutefois la VM1, sur le réseau 'lan' que nous plaçons sur le VLAN 231, notre futur VLAN Serveur, afin de facilement tester les connexions avec la future machine serveur.  
   
+## Appliquer un VLAN à un pont
+
+Sur la machine distante, il suffit d'éditer le pont pour y appliquer un tag VLAN (VMX > Hardware > le pont que nous voulons éditer > VLAN tag). Pour éviter que plusieurs groupes différents utilisent les mêmes les VLAN, chaque groupe a des VLANs propres. Nous avons à notre disposition les VLAN 23X, qui vont donc de 230 à 239.
+  
 ## Mise en place de Directories
   
 Dans le cadre de ce laboratoire, nous utiliserons un système d'exploitation Windows beaucoup plus lourd que de machines Debian utilisées durant les derniers laboratoires. Pour ça, nous troquons l'espace de stockage ZFS préalablement configuré pour des Directories qui permettront un espace de stockage bien plus vaste. Nous devons pour ça effacer les espaces de stockage préalables sur le Proxmox de la machine distante (hyp-stu-232 > Disks > ZFS > *Clic droit sur l'espace de stockage* > Remove > Remove).  
@@ -159,20 +163,3 @@ Nous pouvons donc accéder à la gestion des GPOs depuis le Domain Controller (S
 # Bibliographie 
   
 * https://fr.wikipedia.org/wiki/Active_Directory
-  
-# Potentiel Troubleshoot
-
-PROBLEME : Pas de disques  
-Disque par défaut Proxmox : VirtIO SCSI Single  
-SOLUTION : Ajouter un disque via une image driver Windows  
-  
-Droit au VLAN 23X (230 à 239)  
-  
-Subnet : 10.23.0.0/16  
-  
-Port Groupe : 1123  
-Adresse public du labo : 193.190.65.82 (vraiment pas sur sur ...)
-  
-## Appliquer un VLAN à un pont
-
-Sur la machine distante, il suffit d'éditer le pont pour y appliquer un tag VLAN (VMX > Hardware > le pont que nous voulons éditer > VLAN tag). Pour éviter que plusieurs groupes différents utilisent les mêmes les VLAN, chaque groupe a des VLANs propres. Nous avons à notre disposition les VLAN 23X, qui vont donc de 230 à 239.
