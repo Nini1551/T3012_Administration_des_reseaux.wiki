@@ -75,6 +75,38 @@ Maître RID (Relative ID) : Le maître RID est chargé de traiter les demandes d
 - **Pourquoi les références aux objets déplacés ne sont-elles pas mises à jour ?**  
   > L'Infrastructure Master met à jour les références des objets dans les autres domaines de la forêt. Si ce rôle est indisponible, ces mises à jour ne peuvent pas être effectuées.
 
+# Failover
+## 2. Procédure de Basculement des Rôles FSMO
+
+### **Stratégies pour minimiser les impacts des pannes FSMO**
+
+1. **Redondance des contrôleurs de domaine :**  
+   Déployer plusieurs Domain Controllers pour assurer la continuité des services AD.
+
+2. **Surveillance proactive :**  
+   Utiliser des outils de monitoring pour détecter rapidement les défaillances.
+
+3. **Procédures de transfert rapide :**  
+   Former les équipes à transférer les rôles FSMO avec PowerShell ou NTDSUtil.
+
+4. **Sauvegardes régulières :**  
+   Planifier des sauvegardes complètes de l’AD, incluant la base NTDS.
+
+5. **Répartition des rôles FSMO :**  
+   Héberger les rôles sur plusieurs serveurs pour limiter l’impact des pannes.
+
+6. **Plan de continuité d’activité (PCA) :**  
+   Documenter et tester les scénarios de basculement.
+
+7. **Sites Active Directory :**  
+   Configurer des sites pour limiter les impacts géographiques.
+
+Ces mesures assurent une gestion efficace des pannes et une meilleure résilience de l’infrastructure.
+
+
+
+
+
 
 
 
