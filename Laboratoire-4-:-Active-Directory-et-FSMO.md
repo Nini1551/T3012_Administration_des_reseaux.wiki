@@ -12,6 +12,17 @@ Maître RID (Relative ID) : Le maître RID est chargé de traiter les demandes d
 
 Émulateur PDC (Primary Domain Controller) : L'émulateur PDC est un contrôleur de domaine qui se présente comme le contrôleur de domaine principal (PDC) aux stations de travail, serveurs membres et contrôleurs de domaine exécutant des versions antérieures de Windows. Par exemple, si le domaine contient des ordinateurs n'exécutant pas Microsoft Windows XP Professionnel ou Windows 2000, ou s'il contient des contrôleurs de domaine de sauvegarde Windows NT, l'émulateur PDC agit comme un PDC Windows NT. Il est également le maître navigateur du domaine et gère les divergences de mots de passe. À tout moment, un seul contrôleur de domaine peut agir en tant qu'émulateur PDC dans chaque domaine de la forêt.
 
+## 1. Scénarios et Observations
+
+### 1.1 Schema Master
+#### **Action :**
+- Éteindre le Domain Controller détenant le rôle de Schema Master.  
+- Tenter d’ajouter un nouvel attribut au schéma via ADSI Edit.  
+
+#### **Questions :**
+- **Que constatez-vous ?**  Il est impossible d’ajouter un nouvel attribut au schéma Active Directory.  
+- **Pourquoi les modifications au schéma ne peuvent-elles pas être effectuées ?**  
+  > **Explication :** Le rôle de Schema Master est le seul qui permet des modifications au schéma AD. Si ce rôle est indisponible, aucun autre contrôleur de domaine ne peut effectuer ces changements.  
 
 
 
