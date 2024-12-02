@@ -97,6 +97,15 @@ Nous vérifions la mise à jour de la nouvelle adresse en le vérifiant sur l'in
 ![image](https://github.com/user-attachments/assets/3e944f56-dac3-403f-8113-38860e6dba2b)  
   
 # Configuration du Domain Server
+
+Un **Domain Server** peut se référer à plusieurs concepts selon le contexte, mais il est généralement lié à la gestion des noms de domaine ou à l'administration réseau. Ces concepts sont appelés "rôles FSMO" (pour Flexible Single Master Operation), sont uniques et sont principalement 5 :  
+* **Maître d’attribution des noms de domaine** : il est autorisé à distribuer des noms de domaine aux contrôleurs de domaine, lors de la création d’un nouveau domaine.
+* **Contrôleur de schéma** : il sera le seul à pouvoir initier des changements au niveau de la structure de l’annuaire
+* **Maître RID** : il attribue des blocs de RID (Relative ID) aux contrôleurs de domaine pour s'assurer que les SID (Security ID) des objets soient uniques.
+* **Maître d’infrastructure** : il doit gérer les références d’objets au sein du domaine.
+* **Émulateur PDC** : il assure diverses missions liées à la sécurité et, par défaut, la fonction de serveur de temps pour l’ensemble du domaine.
+  
+![cours-active-directory-23](https://github.com/user-attachments/assets/7bce0d95-3c6d-4cc3-93ed-d31e26a30182)
   
 Nous allons tout d'abord mettre en place l'Active Directory. Pour ce faire, Nous allons ajouter une fonctionnalité à notre serveur (Server Manager > Dashboard > Manage > Add Roles and Features).  
   
