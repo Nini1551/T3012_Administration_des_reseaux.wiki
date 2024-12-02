@@ -167,8 +167,9 @@ Nous pouvons donc accéder à la gestion des GPOs depuis le Domain Controller (S
   
 ![image](https://github.com/user-attachments/assets/776f9516-9469-4718-8b66-028ad0aa9ded)  
   
-
+Le Domain Server est ainsi configuré et est opérationnel à l'utilisation.
   
 # Bibliographie 
   
 * https://fr.wikipedia.org/wiki/Active_Directory
+* https://www.it-connect.fr/chapitres/les-cinq-roles-fsmo/
