@@ -169,6 +169,16 @@ Nous pouvons donc accéder à la gestion des GPOs depuis le Domain Controller (S
   
 Le Domain Server est ainsi configuré et est opérationnel à l'utilisation.
   
+![Screenshot 2024-11-13 002641](https://github.com/user-attachments/assets/b762be5f-0606-4da3-ac6e-747539baf86c)
+![Screenshot 2024-11-13 002751](https://github.com/user-attachments/assets/cc9c6e8a-b4dd-4e75-bd86-c4f197d34ff6)
+![Screenshot 2024-11-13 002458](https://github.com/user-attachments/assets/01f72ed7-6c61-4b20-b55a-700b2ab3bb6e)
+![Screenshot 2024-11-13 002351](https://github.com/user-attachments/assets/e9408274-f61a-4d32-a6e0-b2f668d3219e)
+![Screenshot 2024-11-13 003312](https://github.com/user-attachments/assets/77f06724-ebc0-40b9-8030-453cb5d9895d)
+![Screenshot 2024-11-13 003422](https://github.com/user-attachments/assets/44546a7d-e519-4ea4-8fea-f17e6196fe69)
+![Screenshot 2024-11-13 004108](https://github.com/user-attachments/assets/bb66430a-37e1-4112-bc09-63df17f070e0)
+![Screenshot 2024-11-13 004312](https://github.com/user-attachments/assets/08c47106-197d-49f7-b586-0d3db7824333)
+![Screenshot 2024-11-13 004558](https://github.com/user-attachments/assets/7eb8ef80-80dc-45da-9d3b-bc168becf35d)
+
 # Bibliographie 
   
 * https://fr.wikipedia.org/wiki/Active_Directory
