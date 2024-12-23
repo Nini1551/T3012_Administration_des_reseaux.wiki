@@ -96,7 +96,40 @@ En SNMP, le **Community** est un texte qui agit comme une clé mot de passe afin
   
 Nous allons utiliser la version 3 de SNMP, **SNMPv3**, qui a pour particularité de principalement améliorer la sécurité et mettre en place le chiffrement via les protocoles MD5 et SHA et l'algorithme AES. Il met en place, via OID, un modèle basé sur des utilisateurs et des groupes via des niveaux d'accès. L'intégrité des messages est maintenant vérifié, que chaque message n'a pas été modifié en transit.  
   
+## Ajout d'un appareil sur LibreNMS
+Afin d'observer notre réseau, nous allons configurer sur libreNMS nos 2 ProxMoxs. Ainsi, en cas de problèmes ou d'arrêt des réseaux, nous aurons facilement vent du problème. Pour ce faire, il faut ajouter un nouvel appareil (Devices > Add Device).  
+  
+![image](https://github.com/user-attachments/assets/3aea92ba-4f09-441c-9208-4c54247cd61d)  
+  
+Nous ajoutons le premier hyperviseur "hyp-stu-232" en insérant son adresse IP (172.16.0.23), en activant le service SNMP, en séllectionnant la dernière version disponible, en appliquant le mode d'association de port "ifIndex". Le community est ici laissé en public, comme le réseau est privé et uniquement géré par nous dans un cadre éducatif et l'addition de force est désactivé : il est nécessaire que SNMP performe des vérifications pour plus de sécurité.  
+  
+![image](https://github.com/user-attachments/assets/fca67794-f3ea-4d9a-b892-de9f473a2f7e)  
+  
+Nous avons ensuite procédé à la même manœuvre pour l'hyperviseur "hyp-stu-223" avec sa propre adresse (172.16.0.223).  
+  
+![image](https://github.com/user-attachments/assets/8475623e-58bb-4575-8510-2470ad413492)  
+  
+Via la page d'accueil (Overview), nous pouvons maintenant observer le monitoring de nos hyperviseurs.     
+  
+![image](https://github.com/user-attachments/assets/dc93cb22-f919-4ceb-b66f-e62dacc2da44)  
+  
+En cliquant sur l'hyperviseur, on peut ainsi observer des informations plus précises en temps réel.  
+  
+![image](https://github.com/user-attachments/assets/d88b02c1-cce1-4ca4-8c39-887e5860902d)  
+  
+# Vérification et Conclusion
 
+Afin de vérifier la bonne mise en pace de notre service monitoring LibreNMS, il suffit d'observer les requêtes de nos hyperviseurs via un logiciel de visualisation comme [Wireshark](https://www.wireshark.org/) que nous allons utiliser ici.  
+  
+Nous observons, via un filtre dédié, qu'il y a bien des requêtes SNMP entrantes (de 10.23.1.50, soit notre LibreNMS, vers l'hyperviseur, soit 172.16.0.23) ou sortantes (de l'hyperviseur vers notre LibreNMS).  
+  
+![image](https://github.com/user-attachments/assets/2fe73cc8-7a6a-4498-9f00-183e881b5a7c)  
+  
+En observant plus précisément la requête,nous observons bien l'aplication concret de SNMP via, dans ce cas-ci, une requête 'get-response'. Nous observons aussi différents OID comme `1.3.6.1.6.3.10.2.1.3.0` ou `1.3.6.1.2.1.25.1.1.0`.  
+  
+![image](https://github.com/user-attachments/assets/132ebf21-6f76-4ada-b4a6-53419b1a2575)  
+  
+Notre service est donc bien fonctionnel.  
 
 # Bibliographie
 * https://www.alma.fr/nos-activites/systemes-et-reseaux/solutions/librenms-supervision-infrastructure/
