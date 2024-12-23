@@ -84,6 +84,19 @@ Maintenant que LibreNMS est bien en place, il faut le configurer.
   
 # Configuration et Monitoring des hyperviseurs
 
+LibreNMS sera notre logiciel de monitoring. Celui-ci se base sur le protocole SNMP qui permet, entre autre, aux administrateurs de surveiller les performances des appareils et d'apporter des modifications aux appareils réseau afin que les données se déplacent plus efficacement dans le réseau. En bref, il s'agit du principal protocole de monitoring. Comme tout protocole, il a ses spécificités et ses concepts a bien comprendre.  
+  
+L'**OID**, ou **Object Identifier**, est un ID qui représente une variable géré dans un composant réseau (comme un routeur, un switch ou un serveur). par exemple, l'OID `1.3.6.1.2.1.1.5.0` correspond, en général, à un nom d'appareil. Les OIDs sont organisés de manière hiérarchique qui permet de les catégoriser.   
+   
+Le **MIB**, ou **Management Information Base**, est une base de données qui décrit les composants réseaux accessibles via SNMP et leurs OIDs. En général, il est préférable d'utiliser un MIB standardisé (comme MIB-II) pour fonctionner sur le plus d'équipements possibles. Pour des fonctionnalités spécifiques, il existe des MIB propriétaires, comme par Cisco, qui peuvent être fournis par les fabricants.    
+    
+Les **SNMP Traps** sont des notifications par un agent SNMP à un gestionnaire pour signaler un événement (comme une panne, un changement d'état, un overload, ...). Contrairement aux requêtes SNMP, il s'agit de messages spontanés qui permet une surveillance passive en temps réel. Le trafic réseau est réduit puisque il n'y a pas de requêtes fréquentes.  
+  
+En SNMP, le **Community** est un texte qui agit comme une clé mot de passe afin de déterminer les permissions d'accès aux services SNMP. Le principal problème de SNMP venait du fait que cette clé, pour les versions 1 et 2 de SNMP, était en clair et qu'il n'y avait aucun chiffrement des requêtes et des traps.  
+  
+Nous allons utiliser la version 3 de SNMP, **SNMPv3**, qui a pour particularité de principalement améliorer la sécurité et mettre en place le chiffrement via les protocoles MD5 et SHA et l'algorithme AES. Il met en place, via OID, un modèle basé sur des utilisateurs et des groupes via des niveaux d'accès. L'intégrité des messages est maintenant vérifié, que chaque message n'a pas été modifié en transit.  
+  
+
 
 # Bibliographie
 * https://www.alma.fr/nos-activites/systemes-et-reseaux/solutions/librenms-supervision-infrastructure/
@@ -91,3 +104,5 @@ Maintenant que LibreNMS est bien en place, il faut le configurer.
 * https://experienceleague.adobe.com/fr/docs/control-panel/using/instances-settings/gpg-keys-management#:~:text=Le%20chiffrement%20GPG%20permet%20de,qui%20respectent%20la%20sp%C3%A9cification%20OpenPGP.
 * https://docs.docker.com/engine/install/debian/
 * https://github.com/librenms/docker
+* https://www.linode.com/docs/guides/installing-librenms/
+* https://www.solarwinds.com/resources/it-glossary/snmp-traps
