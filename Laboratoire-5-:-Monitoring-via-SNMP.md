@@ -94,14 +94,15 @@ Les **SNMP Traps** sont des notifications par un agent SNMP à un gestionnaire p
   
 En SNMP, le **Community** est un texte qui agit comme une clé mot de passe afin de déterminer les permissions d'accès aux services SNMP. Le principal problème de SNMP venait du fait que cette clé, pour les versions 1 et 2 de SNMP, était en clair et qu'il n'y avait aucun chiffrement des requêtes et des traps.  
   
-Nous allons utiliser la version 3 de SNMP, **SNMPv3**, qui a pour particularité de principalement améliorer la sécurité et mettre en place le chiffrement via les protocoles MD5 et SHA et l'algorithme AES. Il met en place, via OID, un modèle basé sur des utilisateurs et des groupes via des niveaux d'accès. L'intégrité des messages est maintenant vérifié, que chaque message n'a pas été modifié en transit.  
+Par facilité d'installation nous allons utiliser la version 2 de SNMP. Pourtant la 3e version existe, **SNMPv3**, et amène avec elle pour particularité de principalement améliorer la sécurité et mettre en place le chiffrement via les protocoles MD5 et SHA et l'algorithme AES. Il met en place, via OID, un modèle basé sur des utilisateurs et des groupes via des niveaux d'accès. L'intégrité des messages est maintenant vérifié, que chaque message n'a pas été modifié en transit.  
   
 ## Ajout d'un appareil sur LibreNMS
 Afin d'observer notre réseau, nous allons configurer sur libreNMS nos 2 ProxMoxs. Ainsi, en cas de problèmes ou d'arrêt des réseaux, nous aurons facilement vent du problème. Pour ce faire, il faut ajouter un nouvel appareil (Devices > Add Device).  
   
-![image](https://github.com/user-attachments/assets/3aea92ba-4f09-441c-9208-4c54247cd61d)  
+![image](https://github.com/user-attachments/assets/59a416f3-a542-4202-9a5f-26599b1f0efd)  
   
-Nous ajoutons le premier hyperviseur "hyp-stu-232" en insérant son adresse IP (172.16.0.23), en activant le service SNMP, en séllectionnant la dernière version disponible, en appliquant le mode d'association de port "ifIndex". Le community est ici laissé en public, comme le réseau est privé et uniquement géré par nous dans un cadre éducatif et l'addition de force est désactivé : il est nécessaire que SNMP performe des vérifications pour plus de sécurité.  
+Nous ajoutons le premier hyperviseur "hyp-stu-232" en insérant son adresse IP (172.16.0.23), en activant le service SNMP, en sélectionnant la dernière version 2 disponible, en appliquant le mode d'association de port "ifIndex". Le community est ici laissé en public, comme le réseau est privé et uniquement géré par nous dans un cadre éducatif et l'addition de force est désactivé : il est nécessaire que SNMP performe des vérifications pour plus de sécurité. "ifIndex" est le mode d'association de port par défaut et est représente la persistance d'index d'interface. Le RFC1213 (MIB2) définit un "ifIndex" initial comme suit :  
+*Chaque interface est identifiée par une valeur unique de l'objet ifIndex, et la description de ifIndex limite sa valeur comme suit : Sa valeur est comprise entre 1 et la valeur de ifNumber. La valeur de chaque interface doit rester constante au moins d'une réinitialisation du système de gestion de réseau de l'entité à la réinitialisation suivante.*   
   
 ![image](https://github.com/user-attachments/assets/fca67794-f3ea-4d9a-b892-de9f473a2f7e)  
   
@@ -139,3 +140,4 @@ Notre service est donc bien fonctionnel.
 * https://github.com/librenms/docker
 * https://www.linode.com/docs/guides/installing-librenms/
 * https://www.solarwinds.com/resources/it-glossary/snmp-traps
+* https://www.cisco.com/c/fr_ca/support/docs/ip/simple-network-management-protocol-snmp/28420-ifIndex-Persistence.html
