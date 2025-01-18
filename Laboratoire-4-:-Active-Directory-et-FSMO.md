@@ -121,3 +121,6 @@ Dans une forêt Active Directory, il existe cinq rôles FSMO (Flexible Single Ma
 --- 
 
 Ce guide offre une vue complète des rôles FSMO, de leurs impacts et des stratégies pour renforcer la résilience de l’infrastructure Active Directory.
+
+## Bibliographie
+* https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/view-transfer-fsmo-roles
