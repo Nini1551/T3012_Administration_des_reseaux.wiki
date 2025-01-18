@@ -1,6 +1,41 @@
 # Laboratoire 1 : Installation et découverte de l’hyperviseur Proxmox
 
 # Laboratoire 2 : Clustering et SAN 
+## Pourquoi utiliser un MTU de 9000 sur un réseau SAN ?
+L’utilisation d’un **MTU (Maximum Transmission Unit)** de 9000, souvent appelé **Jumbo Frame**, sur un réseau SAN (Storage Area Network) vise à améliorer les performances et à optimiser le transfert des grandes quantités de données typiques dans un tel environnement. Voici les raisons principales :
+
+### Réduction du nombre de trames et de la surcharge réseau
+* Avec un MTU standard de 1500 octets, une grande quantité de données doit être découpée en de nombreuses petites trames, ce qui augmente la surcharge liée aux headers (Ethernet, IP, TCP/UDP).
+* Avec un MTU de 9000 octets, chaque trame transporte plus de données utiles, réduisant :
+  * Le nombre total de trames à transmettre.
+  * La quantité de métadonnées à inclure dans chaque trame.
+  * Le besoin de traitement réseau (moins de vérifications CRC, d’accusés de réception, etc.).
+
+### Amélioration des performances pour les transferts volumineux
+* Les réseaux SAN traitent des volumes massifs de données (fichiers, blocs de stockage). En augmentant la taille des trames :
+  * Le débit effectif est amélioré, car une plus grande proportion des données transmises est utile.
+  * La latence diminue, car le traitement global des trames est plus rapide.
+
+### Réduction de la charge CPU
+* Un MTU de 9000 réduit le nombre d'interruptions réseau que le processeur doit gérer.
+* Cela libère des ressources CPU sur les serveurs et les hôtes connectés au réseau SAN, permettant à ces ressources de se concentrer sur les applications critiques.
+
+### Optimisation pour les protocoles de stockage sur Ethernet
+* Les protocoles courants dans les réseaux SAN basés sur Ethernet, tels que :
+  * **iSCSI** (Internet Small Computer Systems Interface).
+  * **NFS** (Network File System).
+  * **FCoE** (Fibre Channel over Ethernet).
+  * Profiteront directement des Jumbo Frames pour transférer de gros blocs de données, ce qui augmente leur efficacité.
+
+### Pertinence dans les environnements virtualisés
+* Dans les environnements avec des machines virtuelles et des hyperviseurs (VMware, Hyper-V, etc.), où les E/S entre les hôtes et les systèmes de stockage sont importantes, un MTU de 9000 :
+  * Accélère les communications entre les serveurs et le stockage.
+  * Améliore les performances globales des charges de travail virtualisées.
+
+### Conditions pour utiliser un MTU de 9000
+* **Compatibilité matérielle** : Tous les équipements (switches, routeurs, cartes réseau) doivent être configurés pour supporter un MTU de 9000.
+* **Configuration cohérente** : Le MTU doit être identique sur l’ensemble des appareils dans le chemin réseau. Une incompatibilité peut provoquer des erreurs de fragmentation ou des pertes de paquets.
+* **Chargement optimal** : Les Jumbo Frames sont particulièrement bénéfiques pour des flux de données volumineux. Pour des flux légers ou interactifs (DNS, HTTP), l’impact est limité.
 
 # Laboratoire 3 : Active Directory
 ## A quoi correspond l’acronyme “FSMO” dans le cadre de ce cours ? Expliquez brièvement le concept associé ?  
