@@ -110,7 +110,7 @@ Nous avons ensuite procédé à la même manœuvre pour l'hyperviseur "hyp-stu-2
   
 ![image](https://github.com/user-attachments/assets/8475623e-58bb-4575-8510-2470ad413492)  
   
-Via la page d'accueil (Overview), nous pouvons maintenant observer le monitoring de nos hyperviseurs.     
+Via la page Devices, nous pouvons maintenant observer le monitoring de nos hyperviseurs.     
   
 ![image](https://github.com/user-attachments/assets/dc93cb22-f919-4ceb-b66f-e62dacc2da44)  
   
