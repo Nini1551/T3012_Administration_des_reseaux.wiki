@@ -176,6 +176,43 @@ Pour minimiser les impacts d'une panne des rôles FSMO dans une organisation, il
 * Héberger les contrôleurs de domaine sur une infrastructure virtualisée (VMware, Hyper-V, etc.) permet de : Bénéficier de fonctionnalités comme les snapshots ou la migration à chaud. Réduire les interruptions en cas de maintenance matérielle.
 
 # Laboratoire 5 : SNMP
+## Quels sont les concepts liés eu protocole SNMP ?
+SNMP est un protocole utilisé pour superviser et gérer des équipements réseau (routeurs, switches, serveurs, etc.). Il permet de surveiller l’état des dispositifs, de collecter des informations, et d’envoyer des alertes en cas de problème.
+
+### OID (Object Identifier)
+Les OID sont des identifiants uniques qui décrivent des objets spécifiques accessibles via SNMP. Chaque OID correspond à une information ou à un paramètre particulier d’un équipement, comme :
+* L’utilisation du CPU.
+* La capacité d’une interface réseau.
+* Le statut d’un équipement.  
+  
+Les OID sont structurés hiérarchiquement sous forme d’arbre, où chaque nœud a un identifiant numérique.
+
+### MIB (Management Information Base)
+Une MIB est une base de données ou un catalogue qui contient des définitions d’objets SNMP. Chaque objet dans la MIB est associé à un OID. La MIB décrit la structure des OID et fournit des informations sur leurs significations et utilisations. Les équipements réseau sont associés à des MIB spécifiques (par exemple, MIB-II pour des informations standard).
+
+### Authentification et Community
+Dans SNMP v1 et v2c, une **community** est utilisée pour authentifier les requêtes entre le gestionnaire SNMP et l’agent SNMP. Une community est une sorte de mot de passe simple envoyé en clair dans le réseau. Deux types principaux de community :  
+* **Read-Only (RO)** : Permet de lire les données de l’équipement sans modifications.
+* **Read-Write (RW)** : Permet de lire et modifier les paramètres d’un équipement.  
+  
+Les valeurs par défaut des communities sont souvent `public` (RO) et `private` (RW), mais elles doivent être changées pour des raisons de sécurité.
+
+### Apports de SNMPv3
+SNMPv3 a été introduit pour remédier aux lacunes de sécurité des versions précédentes. Il apporte les améliorations suivantes :
+* SNMPv3 introduit des modèles de sécurité basés sur des utilisateurs et des groupes.
+* Les messages sont signés pour vérifier l’identité de l’émetteur.
+* Les messages SNMP peuvent être chiffrés pour éviter leur interception par des attaquants.
+* Protocoles utilisés : AES ou DES pour le chiffrement.
+* Gestion fine des autorisations grâce aux views, permettant de limiter l’accès à certaines parties de la MIB pour des utilisateurs spécifiques.
+* Trois niveaux de sécurité :
+  * **noAuthNoPriv** : Pas d’authentification ni de chiffrement (similaire à SNMPv2c).
+  * **authNoPriv** : Authentification mais sans chiffrement.
+  * **authPriv** : Authentification avec chiffrement, offrant un niveau de sécurité maximal
+
+### SNMP Traps
+Un SNMP Trap est une notification envoyée de manière asynchrone par un agent SNMP à un gestionnaire SNMP (manager). Contrairement aux requêtes classiques (où le gestionnaire interroge activement l’agent), les traps permettent à l’équipement de signaler spontanément un événement. Lorsqu’un événement significatif se produit (comme une panne, une surcharge ou une alerte), l’équipement génère un trap contenant des informations associées (OID, valeurs, etc.).  
+  
+Les traps peuvent être perdus si le réseau est saturé ou si aucun mécanisme de retransmission n’est mis en place. Les traps doivent être correctement configurés et associés à un gestionnaire capable de les traiter.
 
 
 
